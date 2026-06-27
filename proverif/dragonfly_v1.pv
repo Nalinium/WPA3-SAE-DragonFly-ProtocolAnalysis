@@ -1,0 +1,113 @@
+(************************************************)
+(*            DragonFly (RFC 7664)              *)
+(*        Version v1 par Nathanaël LEMAIRE      *)
+(*                                              *)
+(*         simple échange DH non authentifié    *)
+(************************************************)
+
+(* Canal public*)
+free c:channel.
+
+(* Types *)
+type password.
+type G. (* Groupe ECC *)
+type number.
+type id. (* Identite *)
+
+(* Identites connues de tous *)
+free a, b, d: id.
+
+(************************************************)
+(* Functions                                    *)
+(************************************************)
+
+fun derive_PE(password): G. (* Modelisation du PE *)
+fun mult(G, number): G.
+fun F(G): number. (* Fonction pour extraire la coordonnée G *)
+
+(************************************************)
+(* Equations                                    *)
+(************************************************)
+
+(* pA * (pB * PE) = pB * (pA * PE) *)
+equation forall x: number, y: number, pwd: password;
+    mult(mult(derive_PE(pwd), x), y) = mult(mult(derive_PE(pwd), y), x).
+
+(************************************************)
+(* Event & Queries                               *)
+(************************************************)
+event startA(id, id, number).
+event endA(id, id, number).
+event endB(id, id, number).
+
+(* Secret ss *)
+event sec(id,id,number).
+query xa:id, xb:id, x:number;
+      event(sec(xa, xb, x)) && attacker(x) ==> (xa = d) || (xb = d).
+
+(* Authentification agreement fort & valeur ss équivalente *)
+query i:id, r:id, x:number;
+    inj-event(endB(i,r,x)) ==> inj-event(startA(i,r,x)).
+
+(* Verifie que pA, pB sont bien prives *)
+query attacker(new pA).
+query attacker(new pB).
+
+(************************************************)
+(* Processus de Alice                           *)
+(************************************************)
+
+let Pa(xa:id, xb:id, pwd:password) =
+    let PE = derive_PE(pwd) in (* derive PE *)
+
+    new pA: number; (* privateA *)
+
+    let commitA = mult(PE, pA) in
+    out(c, commitA);
+
+    in(c, commitB: G); (* commitB: pB*PE *)
+
+    if commitA = commitB then 0
+    else
+
+    (* On calcul pA*(pB*PE) *)
+    let ss = F(mult(commitB, pA)) in
+
+    event sec(xa,xb,ss);
+    event startA(xa,xb,ss);
+    event endA(xa,xb,ss).
+
+let Pb(xa:id, xb:id, pwd: password) =
+    let PE = derive_PE(pwd) in
+
+    new pB: number;
+
+    let commitB = mult(PE, pB) in
+
+    in(c, commitA: G);
+
+    out(c, commitB);
+
+    if commitA = commitB then 0
+    else
+
+    let ss = F(mult(commitA, pB)) in
+    event sec(xa,xb,ss);
+    event endB(xa, xb, ss).
+
+(* v1 process
+process
+    new pwd: password; 
+    
+    Pa(pwd, a , b) 
+    | Pb(pwd, a, b) *)
+
+(* v2 process *)
+process
+    new pwd: password;
+
+    ! ( in(c, xa:id); in(c, xb:id); Pa(xa, xb, pwd) )
+    | ! ( in(c, xa:id); in(c, xb:id); Pb(xa, xb, pwd) )
+
+    
+

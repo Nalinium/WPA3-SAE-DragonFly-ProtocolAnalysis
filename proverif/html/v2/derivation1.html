@@ -1,0 +1,34 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: derivation for query 1</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>Derivation</H1>
+Abbreviations:
+<ul>
+
+<li><span class="var">pB_1</span> <span class="conn">=</span> <span class="name">pB</span>[xb_1 = <span class="var">r</span>,xa_1 = <span class="var">i</span>,!1 = <span class="var">@sid</span>]
+<li><span class="var">pA_1</span> <span class="conn">=</span> <span class="name">pA</span>[xb = <span class="var">xb_2</span>,xa = <span class="var">i</span>,!1 = <span class="var">@sid_1</span>]
+<li><span class="var">@occ34_1</span> <span class="conn">=</span> <span class="name">@occ34</span>[confirmA_1 = <span class="fun">H</span>(<span class="fun">F</span>(<span class="fun">mult</span>(<span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pB_1</span>),<span class="var">pA_1</span>)),<span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pA_1</span>),<span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pB_1</span>),<span class="var">i</span>),commitA_1 = <span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pA_1</span>),xb_1 = <span class="var">r</span>,xa_1 = <span class="var">i</span>,!1 = <span class="var">@sid</span>]
+<li><span class="var">@occ13_1</span> <span class="conn">=</span> <span class="name">@occ13</span>[commitB = <span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pB_1</span>),xb = <span class="var">xb_2</span>,xa = <span class="var">i</span>,!1 = <span class="var">@sid_1</span>]
+</ul>
+goal  <span class="pred">inj-event</span>(<span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="fun">F</span>(<span class="fun">mult</span>(<span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pB_1</span>),<span class="var">pA_1</span>))),<span class="var">@occ34_1</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="clauses2.html#clause24" target="clauses">clause 24</a> <span class="pred">inj-event</span>(<span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="fun">F</span>(<span class="fun">mult</span>(<span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pB_1</span>),<span class="var">pA_1</span>))),<span class="var">@occ34_1</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="clauses2.html#clause21" target="clauses">clause 21</a> <span class="pred">attacker</span>(<span class="fun">H</span>(<span class="fun">F</span>(<span class="fun">mult</span>(<span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pB_1</span>),<span class="var">pA_1</span>)),<span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pA_1</span>),<span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pB_1</span>),<span class="var">i</span>))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hypothesis <span class="pred">b-inj-event</span>(<span class="fun">startA</span>(<span class="var">i</span>,<span class="var">xb_2</span>,<span class="fun">F</span>(<span class="fun">mult</span>(<span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pB_1</span>),<span class="var">pA_1</span>))),<span class="var">@occ13_1</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="clauses2.html#clause22" target="clauses">clause 22</a> <span class="pred">attacker</span>(<span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pB_1</span>))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;any <span class="pred">attacker</span>(<span class="var">commitA_2</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;duplicate <span class="pred">attacker</span>(<span class="var">r</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;duplicate <span class="pred">attacker</span>(<span class="var">i</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;duplicate <span class="pred">attacker</span>(<span class="var">xb_2</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;duplicate <span class="pred">attacker</span>(<span class="var">i</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="clauses2.html#clause19" target="clauses">clause 19</a> <span class="pred">attacker</span>(<span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pA_1</span>))<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hypothesis <span class="pred">attacker</span>(<span class="var">xb_2</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;duplicate <span class="pred">attacker</span>(<span class="var">i</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hypothesis <span class="pred">attacker</span>(<span class="var">r</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hypothesis <span class="pred">attacker</span>(<span class="var">i</span>)<br>
+</body>
+</html>

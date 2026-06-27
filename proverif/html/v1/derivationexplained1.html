@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: derivation for query 1</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>Explained derivation</H1>
+Abbreviations:
+<ul>
+
+<li><span class="var">pB_1</span> <span class="conn">=</span> <span class="name">pB</span>[xb_1 = <span class="var">r</span>,xa_1 = <span class="var">i</span>,!1 = <span class="var">@sid</span>]
+<li><span class="var">@occ28_1</span> <span class="conn">=</span> <span class="name">@occ28</span>[commitA_1 = <span class="var">commitA_2</span>,xb_1 = <span class="var">r</span>,xa_1 = <span class="var">i</span>,!1 = <span class="var">@sid</span>]
+</ul>
+
+<ol>
+
+<li><a name=step1>We assume as hypothesis that<br>
+<span class="pred">attacker</span>(<span class="var">i</span>).<br>
+
+<li><a name=step2>We assume as hypothesis that<br>
+<span class="pred">attacker</span>(<span class="var">r</span>).<br>
+
+<li><a name=step3>We assume as hypothesis that<br>
+<span class="pred">attacker</span>(<span class="var">commitA_2</span>).<br>
+
+<li><a name=step4>The message <span class="var">i</span> that the attacker may have by <a href="#step1">1</a> may be received at input <a href="process_1.html#occ17" target="process" class="occ">{17}</a>.<br>
+The message <span class="var">r</span> that the attacker may have by <a href="#step2">2</a> may be received at input <a href="process_1.html#occ18" target="process" class="occ">{18}</a>.<br>
+The message <span class="var">commitA_2</span> that the attacker may have by <a href="#step3">3</a> may be received at input <a href="process_1.html#occ23" target="process" class="occ">{23}</a>.<br>
+We have <span class="var">commitA_2</span> <span class="conn">&ne;</span> <span class="fun">mult</span>(<span class="fun">derive_PE</span>(<span class="name">pwd</span>[]),<span class="var">pB_1</span>).<br>
+So event <span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="fun">F</span>(<span class="fun">mult</span>(<span class="var">commitA_2</span>,<span class="var">pB_1</span>))) may be executed at <a href="process_1.html#occ28" target="process" class="occ">{28}</a> in session <span class="var">@sid</span>.<br>
+<span class="pred">inj-event</span>(<span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="fun">F</span>(<span class="fun">mult</span>(<span class="var">commitA_2</span>,<span class="var">pB_1</span>))),<span class="var">@occ28_1</span>).<br>
+
+<li><a name=step5>By <a href="#step4">4</a>, <span class="pred">inj-event</span>(<span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="fun">F</span>(<span class="fun">mult</span>(<span class="var">commitA_2</span>,<span class="var">pB_1</span>))),<span class="var">@occ28_1</span>).<br>
+The goal is reached, represented in the following fact:<br>
+<span class="pred">inj-event</span>(<span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="fun">F</span>(<span class="fun">mult</span>(<span class="var">commitA_2</span>,<span class="var">pB_1</span>))),<span class="var">@occ28_1</span>).<br>
+
+</ol>
+</body>
+</html>

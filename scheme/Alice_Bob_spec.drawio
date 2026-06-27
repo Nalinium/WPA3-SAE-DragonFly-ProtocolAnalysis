@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" version="29.6.1">
+  <diagram name="Page-1" id="vSQBkhPd-QZtBCLxAAvN">
+    <mxGraphModel dx="1811" dy="1116" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Initialisation:&amp;nbsp;&lt;div&gt;ECC Group G d&#39;ordre q&lt;div&gt;p un nombre premier&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="360" x="240" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Alice&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="210" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Bob&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="569" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-4" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="TXANHHV5_I7wYYIGyMUI-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="360" as="sourcePoint" />
+            <mxPoint x="391" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-5" edge="1" parent="1" source="TXANHHV5_I7wYYIGyMUI-11" style="endArrow=none;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.504;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="599.304347826087" y="210" as="sourcePoint" />
+            <mxPoint x="600" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-6" edge="1" parent="1" source="TXANHHV5_I7wYYIGyMUI-7" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="560" y="160" as="sourcePoint" />
+            <mxPoint x="600" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-8" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="TXANHHV5_I7wYYIGyMUI-7" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="160" as="sourcePoint" />
+            <mxPoint x="280" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4 1 4;" value="Password Element (&lt;b&gt;PE&lt;/b&gt;) dérivé localement à partir du password" vertex="1">
+          <mxGeometry height="40" width="200" x="320" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Génère private&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;A&lt;/sub&gt;&lt;/span&gt;&amp;nbsp;(&lt;b&gt;p&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;A&lt;/sub&gt;&lt;/span&gt;&lt;/b&gt;) et mask&lt;sub&gt;A&lt;/sub&gt; (&lt;b&gt;m&lt;sub&gt;A&lt;/sub&gt;&lt;/b&gt;), deux nombres aléatoires appartenant à ]1,q[" vertex="1">
+          <mxGeometry height="70" width="240" x="120" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-12" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="599.5" y="360" as="sourcePoint" />
+            <mxPoint x="599" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Génère private&lt;span style=&quot;font-size: 8.33333px;&quot;&gt;&lt;sub&gt;B&lt;/sub&gt;&lt;/span&gt;&amp;nbsp;(&lt;b&gt;p&lt;span style=&quot;font-size: 8.33333px;&quot;&gt;&lt;sub&gt;B&lt;/sub&gt;&lt;/span&gt;&lt;/b&gt;) et mask&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;B&lt;/sub&gt;&lt;/span&gt;&amp;nbsp;(&lt;b&gt;m&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;B&lt;/sub&gt;&lt;/span&gt;&lt;/b&gt;), deux nombres aléatoires appartenant à ]1,q[" vertex="1">
+          <mxGeometry height="70" width="240" x="479" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-16" edge="1" parent="1" source="TXANHHV5_I7wYYIGyMUI-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endArrow=none;endFill=0;entryX=0.072;entryY=0.072;entryDx=0;entryDy=0;entryPerimeter=0;" target="TXANHHV5_I7wYYIGyMUI-29">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="1081.2986537388392" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Génère un scalaire&lt;div&gt;&lt;b&gt;s&lt;sub&gt;A&lt;/sub&gt;&lt;/b&gt; = (p&lt;sub&gt;A&lt;/sub&gt; + m&lt;sub&gt;A&lt;/sub&gt;) mod q&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Génère un élement du groupe G&lt;/div&gt;&lt;div&gt;&lt;b&gt;E&lt;sub&gt;A&lt;/sub&gt;&lt;/b&gt; = inverse(m&lt;sub&gt;A &lt;/sub&gt;* PE)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="240" x="120" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-17" edge="1" parent="1" source="TXANHHV5_I7wYYIGyMUI-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endArrow=none;endFill=0;entryX=0.949;entryY=0.072;entryDx=0;entryDy=0;entryPerimeter=0;" target="TXANHHV5_I7wYYIGyMUI-29">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="599" y="1080" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Génère un scalaire&lt;div&gt;&lt;b&gt;s&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;B&lt;/sub&gt;&lt;/span&gt;&lt;/b&gt;&amp;nbsp;= (p&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;B&lt;/sub&gt;&amp;nbsp;&lt;/span&gt;+ m&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;B&lt;/sub&gt;&lt;/span&gt;) mod q&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Génère un élement du groupe G&lt;/div&gt;&lt;div&gt;&lt;b&gt;E&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;B&lt;/sub&gt;&lt;/span&gt;&lt;/b&gt;&amp;nbsp;= inverse(m&lt;sub&gt;B&amp;nbsp;&lt;/sub&gt;* PE)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="240" x="479" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-18" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;startSize=6;strokeWidth=2;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="470" as="sourcePoint" />
+            <mxPoint x="600" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Commit Exchange: s&lt;sub&gt;A&lt;/sub&gt;, E&lt;sub&gt;A&lt;/sub&gt;" vertex="1">
+          <mxGeometry height="20" width="150" x="345" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-21" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=2;startArrow=classic;startFill=1;endFill=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="520" as="sourcePoint" />
+            <mxPoint x="600" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-22" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Commit Exchange: s&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;B&lt;/sub&gt;&lt;/span&gt;, E&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;B&lt;/sub&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="150" x="345" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Si les valeurs de s&lt;sub&gt;B&lt;/sub&gt;, e&lt;sub&gt;B&lt;/sub&gt;, sont valides alors Alice calcule le secret partagé.&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;ss&lt;/b&gt; = F( p&lt;sub&gt;A&lt;/sub&gt; * ( E&lt;sub&gt;B&lt;/sub&gt; + s&lt;sub&gt;B&lt;/sub&gt;*PE) )&amp;nbsp;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;où F est la fonction qui retourne un entier: la coordonnée &lt;i&gt;x&lt;/i&gt; de l&#39;élément en paramètre&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Puis calcule confirm&lt;sub style=&quot;&quot;&gt;A&lt;/sub&gt;, dans le but de confirmer&amp;nbsp;qu&#39;ils ont dérivé le même secret et donc qu&#39;ils ont le même password.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;confirm&lt;sub&gt;A&lt;/sub&gt;&lt;/b&gt; = H(ss, s&lt;sub&gt;A&lt;/sub&gt;, E&lt;sub&gt;A&lt;/sub&gt;, s&lt;sub&gt;B&lt;/sub&gt;, E&lt;sub&gt;B&lt;/sub&gt;, Alice)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;où H est une fonction aléatoire qui&amp;nbsp;associe une chaîne binaire de longueur arbitraire sur une chaîne binaire de longueur fixe de x bits.&lt;/div&gt;&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: transparent; text-wrap-mode: nowrap; color: rgba(0, 0, 0, 0); font-family: monospace; font-size: 0px; text-align: start;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: transparent; text-wrap-mode: nowrap; color: rgba(0, 0, 0, 0); font-family: monospace; font-size: 0px; text-align: start;&quot;&gt;%3CmxGraphModel%3E%3Croot%3E%3CmxCell%20id%3D%220%22%2F%3E%3CmxCell%20id%3D%221%22%20parent%3D%220%22%2F%3E%3CmxCell%20id%3D%222%22%20parent%3D%221%22%20style%3D%22rounded%3D0%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%22%20value%3D%22Si%20les%20valeurs%20de%20s%26lt%3Bsub%26gt%3BB%26lt%3B%2Fsub%26gt%3B%2C%20e%26lt%3Bsub%26gt%3BB%26lt%3B%2Fsub%26gt%3B%2C%20sont%20valides%20alors%20Alice%20calcul%20le%20secret%20partag%C3%A9.%26lt%3Bdiv%26gt%3B%26lt%3Bbr%26gt%3B%26lt%3B%2Fdiv%26gt%3B%26lt%3Bdiv%26gt%3B%26lt%3Bb%26gt%3Bss%26lt%3B%2Fb%26gt%3B%20%3D%20F(%20p%26lt%3Bsub%26gt%3BA%26lt%3B%2Fsub%26gt%3B%20*%20(%20E%26lt%3Bsub%26gt%3BB%26lt%3B%2Fsub%26gt%3B%20%2B%20s%26lt%3Bsub%26gt%3BB%26lt%3B%2Fsub%26gt%3B*PE)%20)%26amp%3Bnbsp%3B%26lt%3B%2Fdiv%26gt%3B%26lt%3Bdiv%26gt%3B%26lt%3Bbr%26gt%3B%26lt%3B%2Fdiv%26gt%3B%26lt%3Bdiv%26gt%3Bo%C3%B9%20F%20est%20la%20fonction%20qui%20retourne%20un%20entier%3A%20la%20coordonn%C3%A9e%20%26lt%3Bi%26gt%3Bx%26lt%3B%2Fi%26gt%3B%20de%20l&#39;%C3%A9l%C3%A9ment%20en%20param%C3%A8tre%26lt%3B%2Fdiv%26gt%3B%22%20vertex%3D%221%22%3E%3CmxGeometry%20height%3D%22150%22%20width%3D%22280%22%20x%3D%22100%22%20y%3D%22670%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3C%2Froot%3E%3C%2FmxGraphModel%3&lt;/span&gt;&lt;span style=&quot;background-color: transparent; text-wrap-mode: nowrap; color: rgba(0, 0, 0, 0); font-family: monospace; font-size: 0px; text-align: start;&quot;&gt;%3CmxGraphModel%3E%3Croot%3E%3CmxCell%20id%3D%220%22%2F%3E%3CmxCell%20id%3D%221%22%20parent%3D%220%22%2F%3E%3CmxCell%20id%3D%222%22%20parent%3D%221%22%20style%3D%22rounded%3D0%3BwhiteSpace%3Dwrap%3Bhtml%3D1%3B%22%20value%3D%22Si%20les%20valeurs%20de%20s%26lt%3Bsub%26gt%3BB%26lt%3B%2Fsub%26gt%3B%2C%20e%26lt%3Bsub%26gt%3BB%26lt%3B%2Fsub%26gt%3B%2C%20sont%20valides%20alors%20Alice%20calcul%20le%20secret%20partag%C3%A9.%26lt%3Bdiv%26gt%3B%26lt%3Bbr%26gt%3B%26lt%3B%2Fdiv%26gt%3B%26lt%3Bdiv%26gt%3B%26lt%3Bb%26gt%3Bss%26lt%3B%2Fb%26gt%3B%20%3D%20F(%20p%26lt%3Bsub%26gt%3BA%26lt%3B%2Fsub%26gt%3B%20*%20(%20E%26lt%3Bsub%26gt%3BB%26lt%3B%2Fsub%26gt%3B%20%2B%20s%26lt%3Bsub%26gt%3BB%26lt%3B%2Fsub%26gt%3B*PE)%20)%26amp%3Bnbsp%3B%26lt%3B%2Fdiv%26gt%3B%26lt%3Bdiv%26gt%3B%26lt%3Bbr%26gt%3B%26lt%3B%2Fdiv%26gt%3B%26lt%3Bdiv%26gt%3Bo%C3%B9%20F%20est%20la%20fonction%20qui%20retourne%20un%20entier%3A%20la%20coordonn%C3%A9e%20%26lt%3Bi%26gt%3Bx%26lt%3B%2Fi%26gt%3B%20de%20l&#39;%C3%A9l%C3%A9ment%20en%20param%C3%A8tre%26lt%3B%2Fdiv%26gt%3B%22%20vertex%3D%221%22%3E%3CmxGeometry%20height%3D%22150%22%20width%3D%22280%22%20x%3D%22100%22%20y%3D%22670%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3C%2Froot%3E%3C%2FmxGraphModel%3E&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="330" width="420" x="30" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Si les valeurs de s&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;A&lt;/sub&gt;&lt;/span&gt;, e&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;A&lt;/sub&gt;&lt;/span&gt;, sont valides alors Bob calcul le secret partagé.&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;ss&lt;/b&gt; = F( p&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;B&lt;/sub&gt;&lt;/span&gt;&amp;nbsp;* ( E&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;A&lt;/sub&gt;&lt;/span&gt;&amp;nbsp;+ s&lt;span style=&quot;font-size: 10px;&quot;&gt;&lt;sub&gt;A&lt;/sub&gt;&lt;/span&gt;*PE) )&amp;nbsp;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Puis calcul confirm&lt;sub&gt;B&lt;/sub&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;confirm&lt;sub&gt;B&lt;/sub&gt;&lt;/b&gt; = H(ss, s&lt;sub&gt;B&lt;/sub&gt;, E&lt;sub&gt;B&lt;/sub&gt;, s&lt;sub&gt;A&lt;/sub&gt;, E&lt;sub&gt;A&lt;/sub&gt;, Bob)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="330" width="230" x="484" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-25" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;startSize=6;strokeWidth=2;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="910" as="sourcePoint" />
+            <mxPoint x="600" y="910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-26" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Confirm Exchange: confirm&lt;sub&gt;A&lt;/sub&gt;" vertex="1">
+          <mxGeometry height="20" width="165" x="345" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-27" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=2;startArrow=classic;startFill=1;endFill=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="240" y="960" as="sourcePoint" />
+            <mxPoint x="600" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-28" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Confirm Exchange:&amp;nbsp;confirm&lt;sub style=&quot;&quot;&gt;B&lt;/sub&gt;" vertex="1">
+          <mxGeometry height="20" width="155" x="345" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="TXANHHV5_I7wYYIGyMUI-29" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Si les deux &lt;i&gt;confirm&lt;/i&gt; sont correctes alors&amp;nbsp;l&#39;authentification réussie et &lt;b&gt;ss&lt;/b&gt; peut être utilisé comme secret key pouvant être utilisé dans d&#39;autres protocoles." vertex="1">
+          <mxGeometry height="60" width="410" x="210" y="1000" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

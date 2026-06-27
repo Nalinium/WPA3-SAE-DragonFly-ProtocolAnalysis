@@ -1,0 +1,196 @@
+(************************************************)
+(*    Needham-Schroeder public key protocol     *)
+(*                                              *)
+(*  1. Alice -> Bob : {| Alice, Na |} pk(Bob)  *)
+(*  2. Bob   -> Alice: {| Na, Nb |} pk(Alice)  *)
+(*  3. Alice -> Bob : {| Nb |} pk(Bob)          *)
+(*                                              *)
+(************************************************)
+
+(* Canal public*)
+free c:channel.
+free attack:channel.
+
+(* Types *)
+type id.          (* identités : Alice, Bob, ... *)
+type pkey.        (* clés publiques*)
+type skey.        (* clés secrètes*)
+
+(* Identités connues de tous *)
+free a, b, d: id. (* a = Alice, b = Bob, d = quelqu’un d’autre *)
+
+(************************************************)
+(* Functions                                    *)
+(************************************************)
+
+(* pk(X) = clé publique de X *)
+fun pk(id):pkey.
+
+(* Chiffrement avec une clé publique *)
+fun aenc(bitstring, pkey):bitstring.
+
+(* Déchiffrement avec une clé secrète *)
+fun adec(bitstring, skey):bitstring.
+
+(* sk(X) = clé secrète de X *)
+fun sk(id):skey [private].
+
+(* Règle magique :
+   si on chiffre avec la clé publique de Y,
+   alors Y peut déchiffrer avec sa clé secrète *)
+equation forall x:bitstring, y:id;
+  adec(aenc(x, pk(y)), sk(y)) = x.
+
+(************************************************)
+(* Queries                                      *)
+(************************************************)
+event reach.
+
+event startI(id,id,bitstring,bitstring).
+event endI(id,id,bitstring,bitstring).
+event acceptI(id, id, bitstring, bitstring).
+
+event startR(id,id,bitstring,bitstring).
+event endR(id,id,bitstring,bitstring).
+event acceptR(id, id, bitstring, bitstring).
+
+event compromised(id).
+
+(* query x:id, y:id;
+      event(endR(x,y)) ==> event(startI(x,y)). *)
+(* propriete d'injectivite *)
+(* Injective agreement from Responder towards Initiator (responder well-authenticate initiator) *)
+query xa:id, xb:id, na:bitstring, nb:bitstring;
+      inj-event(acceptR(xa, xb, na, nb)) ==> ( inj-event(startI(xa, xb, na, nb)) || event(compromised(xa)) || event(compromised(xb)) ).
+
+event sec(id,id,bitstring).
+(* query xa:id, xb:id, x:bitstring;
+      event(sec(xa, xb, x)) && attacker(x) ==> (xa = d) || (xb = d). *)
+query xa:id, xb:id, n:bitstring;
+      event(sec(xa, xb, n)) && attacker(n) ==> ( event(compromised(xa)) ) || ( event(compromised(xb)) ).
+
+query event(reach).
+
+query attacker(new na).
+
+(************************************************)
+(* Processus de Alice (initiator)               *)
+(************************************************)
+
+(* Alice démarre la conversation avec Bob *)
+let Pa(i1:id, r1:id) = 
+
+   (* Alice créer un nonce Na *)
+   new na:bitstring;
+
+   (* Event secrecy *)
+   event sec(i1,r1,na);
+   
+   (* Alice envoie {Alice, Na} fermé avec la public key de Bob *)
+   out(c, aenc((i1, na), pk(r1)));
+
+   (* Alice attend une réponse *)
+   in(c, x:bitstring);
+
+   (* Alice ouvre le message avec sa clé secrète
+       et vérifie que Na est bien le bon *)
+   let (=na, nr:bitstring) = adec(x, sk(i1)) in
+
+  (* Event start *)
+   event startI(i1,r1, na, nr);
+
+   (* Alice renvoie Nb (appelé ici nr) à Bob,
+       chiffré avec la public key de Bob *)
+   out(c, aenc(nr, pk(r1))).
+
+
+(************************************************)
+(* Processus de Bob (responder)                 *)
+(************************************************)
+
+(* Bob attend qu’on lui parle *)
+let Pb (r2:id) =
+
+   (* Bob reçoit le message chiffré *)
+   in(c, y:bitstring);
+
+   (* Bob déchiffre avec sa clé secrète
+       et récupère l’identité d’Alice et nonce Na *)
+   let (i2:id, ni:bitstring) = adec(y, sk(r2)) in
+
+   (* Bob créer un nouveau nonce Nb *)
+   new nb:bitstring;
+
+   (* Event secrecy *)
+   event sec(i2,r2,nb);
+   event startR(i2,r2,ni,nb);
+
+   (* Bob renvoie {Na, Nb} à Alice,
+       chiffré avec la public key d’Alice *)
+   (* out(c, aenc((na, nb), pk(i2))); *)
+
+   (* Needham Schroeder Lowe fix : on ajoute l'identité B au chiffré *)
+   out(c, aenc((ni, nb, r2), pk(i2)));
+
+   (* Bob attend la dernière réponse *)
+   in(c, z:bitstring);
+
+   (* Bob vérifie que le Nb reçu est correct *)
+   if nb = adec(z, sk(r2)) then
+
+   event acceptR(i2, r2, ni, nb);
+   (* Event end *)
+   event endR(i2,r2,ni,nb);
+
+   (* Fin du protocole pour Bob *)
+   event reach.
+
+
+(************************************************)
+(* Processus principal                          *)
+(************************************************)
+
+(*Needham Schroeder v.3bis*)
+
+let compromise() =
+    in(c,x:id);
+    event compromised(x);
+    out(attack, sk(x)).
+
+process
+   ! ( in(c, xa:id); in(c, xb:id); Pa(xa, xb) )
+   | ! ( in (c, xb:id); Pb(xb) )
+   | ( ! compromise() )
+
+(*Needham Schroeder v.0*)
+
+(* 
+process
+    Pa(a, b)     
+  | Pb(b)        
+  | out(c, sk(d))
+*)
+
+(*Needham Schroeder v.1*)
+
+
+(* process
+   Pa(a,d)
+ | Pb(b)
+ | out(c,sk(d))  *)
+
+
+(*Needham Schroeder v.2 - multiple sessions*)
+
+ (* process
+   ! ( in(c, xb:id); Pa(a, xb) )
+   | ! Pb(b)
+   | out(c,sk(d)) *)
+
+
+(*Needham Schroeder v.3*)
+
+(* process
+   ! ( in(c, xa:id); in(c, xb:id); Pa(xa, xb) )
+   | ! ( in (c, xb:id); Pb(xb) )
+   | out(c,sk(d)) *)

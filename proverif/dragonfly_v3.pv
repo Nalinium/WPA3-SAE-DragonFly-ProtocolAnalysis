@@ -1,0 +1,137 @@
+(*************************************************)
+(*            DragonFly (RFC 7664)               *)
+(*                 Version v3                    *)
+(*                                               *)
+(*    Ajout du scalaire, element & masque        *)
+(* afin d'assurer l'agreement d'authentification *)          
+(*************************************************)
+
+(* Canal public*)
+free c:channel.
+
+(* Types *)
+type password.
+type G. (* Groupe ECC *)
+type number.
+type id. (* Identite *)
+
+(* Identites connues de tous *)
+free a, b, d: id.
+
+(************************************************)
+(* Functions                                    *)
+(************************************************)
+
+fun derive_PE(password): G. (* Modelisation du PE *)
+fun mult(number, G): G. (* Multiplication *)
+fun scalar(number, number): number.
+fun add(G, G): G.
+fun inverse(G): G. (* Fonction inverse *)
+
+fun F(G): number. (* Fonction pour extraire la coordonnée G *)
+(* H(ss, sr, Er, sA, EA, r1) *)
+fun H(number, number, G, number, G, id): bitstring. (* Fonction produisant une sortie binaire de longueur fixe *)
+
+(************************************************)
+(* Equations                                    *)
+(************************************************)
+
+(* pA * (pB * PE) = pB * (pA * PE) *)
+(* car le masque se simplifie *)
+equation forall x: number, y: number, pwd: password;
+    mult(y, mult(x, derive_PE(pwd))) = mult(x, mult(y, derive_PE(pwd))).
+
+(************************************************)
+(* Event & Queries                               *)
+(************************************************)
+event startA(id, id, number).
+event endA(id, id, number).
+event endB(id, id, number).
+
+(* Secret ss *)
+event sec(id,id,number).
+query xa:id, xb:id, x:number;
+      event(sec(xa, xb, x)) && attacker(x) ==> (xa = d) || (xb = d).
+
+(* Authentification agreement fort & valeur ss équivalente *)
+query i:id, r:id, x:number;
+    inj-event(endB(i,r,x)) ==> inj-event(startA(i,r,x)).
+
+(* Verifie que pA, pB, mA, mB sont bien prives *)
+query attacker(new pA).
+query attacker(new pB).
+query attacker(new mA).
+query attacker(new mB).
+
+(************************************************)
+(* Processus de Alice                           *)
+(************************************************)
+
+let Pa(pwd:password, xa:id, xb:id) =
+    let PE = derive_PE(pwd) in (* derive PE *)
+
+    new pA: number; (* privateA *)
+    new mA: number; (* maskA *)
+
+    let sA = scalar(pA, mA) in
+    let EA = inverse(mult(mA, PE)) in
+
+    (* Commit Exchange avec private & mask *)
+
+    out(c, (sA, EA));
+    in(c, (sr: number, Er: G));
+
+    (* Si une des deux valeurs n'est pas valide l'échange s'arrête et l'authentification fail *)
+    if sr = sA || Er = EA then 0
+    else
+    (* On calcul pA*(EB + sB*PE) et on le passe dans F *)
+    let ss = F(mult(pA, add(Er, mult(sr, PE)))) in
+    event sec(xa,xb,ss);
+    event startA(xa,xb,ss);
+
+    (* Confirm Exchange avec private & mask *)
+
+    let confirmA = H(ss, sA, EA, sr, Er, xa) in
+    out(c, confirmA);
+
+    in(c, confirmB: bitstring);
+    if confirmB = H(ss, sr, Er, sA, EA, xb) then
+
+    event endA(xa, xb, ss).
+
+let Pb(pwd: password, xa: id, xb: id) =
+    let PE = derive_PE(pwd) in
+
+    new pB: number; (* privateB *)
+    new mB: number; (* maskB *)
+
+    let sB = scalar(pB, mB) in
+    let EB = inverse(mult(mB, PE)) in
+
+    (* Commit Exchange avec private & mask *)
+    in(c, (si: number, Ei: G));
+
+    (* Si une des deux valeurs n'est pas valide l'échange s'arrête et l'authentification fail *)
+    if si = sB || Ei = Ei then 0
+
+    else
+
+    out(c, (sB, EB));
+    let ss = F(mult(pB, add(Ei, mult(si, PE)))) in
+    event sec(xa,xb,ss);
+    (* Confirm Exchange simplifie *)
+    in(c, confirmA: bitstring);
+
+    let confirmB = H(ss, sB, EB, si, Ei, xb) in
+    out(c, confirmB);
+
+    if confirmA = H(ss, si, Ei, sB, EB, xa) then
+
+    event endB(xa, xb, ss).
+
+(* v2 process *)
+process
+    new pwd: password;
+
+    ! ( in(c, xa:id); in(c, xb:id); Pa(pwd, xa, xb) )
+    | ! ( in(c, xa:id); in(c, xb:id); Pb(pwd, xa, xb) )

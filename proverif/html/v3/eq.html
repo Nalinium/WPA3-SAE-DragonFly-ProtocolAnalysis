@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: equations and destructors</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>Equations</H1>
+<H2>Linear part</H2>
+Initial equations:
+<ul>
+
+<li><span class="fun">mult</span>(<span class="var">y</span>,<span class="fun">mult</span>(<span class="var">x</span>,<span class="fun">derive_PE</span>(<span class="var">pwd</span>))) <span class="conn">=</span> <span class="fun">mult</span>(<span class="var">x</span>,<span class="fun">mult</span>(<span class="var">y</span>,<span class="fun">derive_PE</span>(<span class="var">pwd</span>)))
+</ul>
+Completed equations:
+<ul>
+
+<li><span class="fun">mult</span>(<span class="var">y</span>,<span class="fun">mult</span>(<span class="var">x</span>,<span class="fun">derive_PE</span>(<span class="var">pwd</span>))) <span class="conn">=</span> <span class="fun">mult</span>(<span class="var">x</span>,<span class="fun">mult</span>(<span class="var">y</span>,<span class="fun">derive_PE</span>(<span class="var">pwd</span>)))
+</ul>
+<H2>Convergent part</H2>
+No equation.<br>
+<H1>Completed destructors</H2>
+(<span class="fun">fail-any_type</span> <span class="fun">||</span> <span class="var">@mayfail_v</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+(<span class="var">v</span> <span class="fun">||</span> <span class="var">@mayfail_v</span>) <span class="conn">=&gt;</span> <span class="var">@mayfail_v</span> if <span class="var">v</span> <span class="conn">&ne;</span> <span class="fun">true</span><br>
+(<span class="fun">true</span> <span class="fun">||</span> <span class="var">@mayfail_v</span>) <span class="conn">=&gt;</span> <span class="fun">true</span><br>
+<br><span class="fun">not</span>(<span class="fun">fail-any_type</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+<span class="fun">not</span>(<span class="var">v</span>) <span class="conn">=&gt;</span> <span class="fun">true</span> if <span class="var">v</span> <span class="conn">&ne;</span> <span class="fun">true</span><br>
+<span class="fun">not</span>(<span class="fun">true</span>) <span class="conn">=&gt;</span> <span class="fun">false</span><br>
+<br><span class="fun">is_nat</span>(<span class="fun">fail-any_type</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+<span class="fun">is_nat</span>(<span class="var">v</span>) <span class="conn">=&gt;</span> <span class="fun">false</span> if <span class="fun">is_not_nat</span>(<span class="var">v</span>)<br>
+<span class="fun">is_nat</span>(<span class="var">v</span>) <span class="conn">=&gt;</span> <span class="fun">true</span> if <span class="fun">is_nat</span>(<span class="var">v</span>)<br>
+<br>(<span class="var">v</span> <span class="fun">&ge;</span> <span class="fun">fail-any_type</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+(<span class="fun">fail-any_type</span> <span class="fun">&ge;</span> <span class="var">@mayfail_v</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+(<span class="var">v</span> <span class="fun">&ge;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span> if <span class="fun">is_not_nat</span>(<span class="var">v_1</span>)<br>
+(<span class="var">v</span> <span class="fun">&ge;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span> if <span class="fun">is_not_nat</span>(<span class="var">v</span>)<br>
+(<span class="var">v</span> <span class="fun">&ge;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">false</span> if <span class="var">v_1</span> <span class="conn">&ge;</span> <span class="var">v</span> <span class="fun">+</span> 1<br>
+(<span class="var">v</span> <span class="fun">&ge;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">true</span> if <span class="var">v</span> <span class="conn">&ge;</span> <span class="var">v_1</span><br>
+<br>(<span class="var">v</span> <span class="fun">&gt;</span> <span class="fun">fail-any_type</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+(<span class="fun">fail-any_type</span> <span class="fun">&gt;</span> <span class="var">@mayfail_v</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+(<span class="var">v</span> <span class="fun">&gt;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span> if <span class="fun">is_not_nat</span>(<span class="var">v_1</span>)<br>
+(<span class="var">v</span> <span class="fun">&gt;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span> if <span class="fun">is_not_nat</span>(<span class="var">v</span>)<br>
+(<span class="var">v</span> <span class="fun">&gt;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">false</span> if <span class="var">v_1</span> <span class="conn">&ge;</span> <span class="var">v</span><br>
+(<span class="var">v</span> <span class="fun">&gt;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">true</span> if <span class="var">v</span> <span class="conn">&ge;</span> <span class="var">v_1</span> <span class="fun">+</span> 1<br>
+<br>(<span class="var">v</span> <span class="fun">&le;</span> <span class="fun">fail-any_type</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+(<span class="fun">fail-any_type</span> <span class="fun">&le;</span> <span class="var">@mayfail_v</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+(<span class="var">v</span> <span class="fun">&le;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span> if <span class="fun">is_not_nat</span>(<span class="var">v</span>)<br>
+(<span class="var">v</span> <span class="fun">&le;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span> if <span class="fun">is_not_nat</span>(<span class="var">v_1</span>)<br>
+(<span class="var">v</span> <span class="fun">&le;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">false</span> if <span class="var">v</span> <span class="conn">&ge;</span> <span class="var">v_1</span> <span class="fun">+</span> 1<br>
+(<span class="var">v</span> <span class="fun">&le;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">true</span> if <span class="var">v_1</span> <span class="conn">&ge;</span> <span class="var">v</span><br>
+<br>(<span class="var">v</span> <span class="fun">&lt;</span> <span class="fun">fail-any_type</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+(<span class="fun">fail-any_type</span> <span class="fun">&lt;</span> <span class="var">@mayfail_v</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+(<span class="var">v</span> <span class="fun">&lt;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span> if <span class="fun">is_not_nat</span>(<span class="var">v</span>)<br>
+(<span class="var">v</span> <span class="fun">&lt;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span> if <span class="fun">is_not_nat</span>(<span class="var">v_1</span>)<br>
+(<span class="var">v</span> <span class="fun">&lt;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">false</span> if <span class="var">v</span> <span class="conn">&ge;</span> <span class="var">v_1</span><br>
+(<span class="var">v</span> <span class="fun">&lt;</span> <span class="var">v_1</span>) <span class="conn">=&gt;</span> <span class="fun">true</span> if <span class="var">v_1</span> <span class="conn">&ge;</span> <span class="var">v</span> <span class="fun">+</span> 1<br>
+<br>(<span class="fun">fail-any_type</span> <span class="fun">&amp;&amp;</span> <span class="var">@mayfail_v</span>) <span class="conn">=&gt;</span> <span class="fun">fail-any_type</span><br>
+(<span class="var">v</span> <span class="fun">&amp;&amp;</span> <span class="var">@mayfail_v</span>) <span class="conn">=&gt;</span> <span class="fun">false</span> if <span class="var">v</span> <span class="conn">&ne;</span> <span class="fun">true</span><br>
+(<span class="fun">true</span> <span class="fun">&amp;&amp;</span> <span class="var">@mayfail_v</span>) <span class="conn">=&gt;</span> <span class="var">@mayfail_v</span><br>
+<br></body>
+</html>

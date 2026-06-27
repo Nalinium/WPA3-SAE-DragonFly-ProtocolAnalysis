@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+                      <html>
+                    <head>
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>ProVerif: main result page</title>
+                    <link rel="stylesheet" href="cssproverif.css">
+                                                                           </head>
+                                                                         <body>
+                                                                         <H1>ProVerif results</H1>
+<A HREF="eq.html">Equations & Destructors</A><br>
+<A HREF="process_0.html" TARGET="process">Process 0</A> (that is, the initial process)<br>
+<UL>
+<LI><A HREF="process_1.html" TARGET="process">Process 1</A> (that is, <A HREF="process_0.html" TARGET="process">process 0</A>, with let moved downwards)<br>
+<UL> <LI><span class="query">Query event(<span class="fun">endA</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) <span class="conn">==&gt;</span> event(<span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) in <A HREF="process_1.html" TARGET="process">process 1</A>.<br>
+</span>
+<A HREF="clauses1.html" TARGET="clauses">Clauses</A><br>
+<A HREF="compclauses1.html">Completed clauses</A><br>
+<span class="result">RESULT event(<span class="fun">endA</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) <span class="conn">==&gt;</span> event(<span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) is <span class="trueresult">true</span>.</span><br>
+<LI><span class="query">Query inj-event(<span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) <span class="conn">==&gt;</span> inj-event(<span class="fun">startA</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) in <A HREF="process_1.html" TARGET="process">process 1</A>.<br>
+</span>
+<A HREF="lemmas2.html" TARGET="lemmas">Lemmas</A><br>
+<A HREF="clauses2.html" TARGET="clauses">Clauses</A><br>
+<A HREF="compclauses2.html">Completed clauses</A><br>
+<span class="result">RESULT inj-event(<span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) <span class="conn">==&gt;</span> inj-event(<span class="fun">startA</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) is <span class="trueresult">true</span>.</span><br>
+<LI><span class="query">Query <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">pA</span>[xb = <span class="var">v</span>,xa = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) in <A HREF="process_1.html" TARGET="process">process 1</A>.<br>
+</span>
+<A HREF="clauses3.html" TARGET="clauses">Clauses</A><br>
+<A HREF="compclauses3.html">Completed clauses</A><br>
+<span class="result">RESULT <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">pA</span>[xb = <span class="var">v</span>,xa = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) is <span class="trueresult">true</span>.</span><br>
+<LI><span class="query">Query <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">pB</span>[xb_1 = <span class="var">v</span>,xa_1 = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) in <A HREF="process_1.html" TARGET="process">process 1</A>.<br>
+</span>
+<A HREF="clauses4.html" TARGET="clauses">Clauses</A><br>
+<A HREF="compclauses4.html">Completed clauses</A><br>
+<span class="result">RESULT <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">pB</span>[xb_1 = <span class="var">v</span>,xa_1 = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) is <span class="trueresult">true</span>.</span><br>
+<LI><span class="query">Query <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">mA</span>[xb = <span class="var">v</span>,xa = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) in <A HREF="process_1.html" TARGET="process">process 1</A>.<br>
+</span>
+<A HREF="clauses5.html" TARGET="clauses">Clauses</A><br>
+<A HREF="compclauses5.html">Completed clauses</A><br>
+<span class="result">RESULT <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">mA</span>[xb = <span class="var">v</span>,xa = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) is <span class="trueresult">true</span>.</span><br>
+<LI><span class="query">Query <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">mB</span>[xb_1 = <span class="var">v</span>,xa_1 = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) in <A HREF="process_1.html" TARGET="process">process 1</A>.<br>
+</span>
+<A HREF="clauses6.html" TARGET="clauses">Clauses</A><br>
+<A HREF="compclauses6.html">Completed clauses</A><br>
+<span class="result">RESULT <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">mB</span>[xb_1 = <span class="var">v</span>,xa_1 = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) is <span class="trueresult">true</span>.</span><br>
+</UL> </UL>
+<br>
+<HR>
+<H2>Verification summary:</H2>
+<UL>
+<LI>Query event(<span class="fun">endA</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) <span class="conn">==&gt;</span> event(<span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) is <span class="trueresult">true</span>.
+<LI>Query inj-event(<span class="fun">endB</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) <span class="conn">==&gt;</span> inj-event(<span class="fun">startA</span>(<span class="var">i</span>,<span class="var">r</span>,<span class="var">x</span>)) is <span class="trueresult">true</span>.
+<LI>Query <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">pA</span>[xb = <span class="var">v</span>,xa = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) is <span class="trueresult">true</span>.
+<LI>Query <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">pB</span>[xb_1 = <span class="var">v</span>,xa_1 = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) is <span class="trueresult">true</span>.
+<LI>Query <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">mA</span>[xb = <span class="var">v</span>,xa = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) is <span class="trueresult">true</span>.
+<LI>Query <span class="keyword">not </span><span class="pred">attacker</span>(<span class="name">mB</span>[xb_1 = <span class="var">v</span>,xa_1 = <span class="var">v_1</span>,!1 = <span class="var">v_2</span>]) is <span class="trueresult">true</span>.
+</UL><HR>
+</body>
+</html>
